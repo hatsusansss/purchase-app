@@ -1,0 +1,101 @@
+### ==================== CUSTOMER ====================
+
+### Получить всех клиентов (без фильтров)
+GET http://localhost:8081/api/customers
+
+### Получить клиентов с фильтром по имени (частичное совпадение)
+GET http://localhost:8081/api/customers?name=Ромашка
+
+### Получить клиентов с фильтром по ИНН (точное совпадение)
+GET http://localhost:8081/api/customers?inn=1234567890
+
+### Получить клиентов с фильтром по имени + сортировка по коду по убыванию
+GET http://localhost:8081/api/customers?name=Ромашка&sortBy=customer_code&direction=DESC
+
+### Получить клиента по коду
+GET http://localhost:8081/api/customers/C001
+
+### Создать нового клиента
+POST http://localhost:8081/api/customers
+Content-Type: application/json
+
+{
+  "customerCode": "C002",
+  "customerName": "ООО Лютик",
+  "customerInn": "0987654321",
+  "customerKpp": "987654321",
+  "customerLegalAddress": "г. Санкт-Петербург, ул. Цветочная, д.5",
+  "customerPostalAddress": "г. Санкт-Петербург, ул. Цветочная, д.5",
+  "customerEmail": "info@lutyk.ru",
+  "isOrganization": true,
+  "isPerson": false
+}
+
+### Обновить клиента (полностью заменяем поля)
+PUT http://localhost:8081/api/customers
+Content-Type: application/json
+
+{
+  "customerCode": "C001",
+  "customerName": "ООО Ромашка (обновлено)",
+  "customerInn": "1234567890",
+  "customerKpp": "123456789",
+  "customerLegalAddress": "г. Москва, ул. Ленина, д.1, оф.5",
+  "customerPostalAddress": "г. Москва, ул. Ленина, д.1, оф.5",
+  "customerEmail": "newinfo@romashka.ru",
+  "isOrganization": true,
+  "isPerson": false
+}
+
+### Удалить клиента по коду
+DELETE http://localhost:8081/api/customers/C002
+
+
+### ==================== LOT ====================
+
+### Получить все лоты
+GET http://localhost:8081/api/lots
+
+### Получить лоты с фильтром по названию (частичное совпадение)
+GET http://localhost:8081/api/lots?lotName=Ноутбук
+
+### Получить лоты с фильтром по коду контрагента (точное совпадение)
+GET http://localhost:8081/api/lots?customerCode=C001
+
+### Получить лоты с сортировкой по цене по убыванию
+GET http://localhost:8081/api/lots?sortBy=price&direction=DESC
+
+### Получить лот по ID
+GET http://localhost:8081/api/lots/1
+
+### Создать новый лот
+POST http://localhost:8081/api/lots
+Content-Type: application/json
+
+{
+  "lotName": "Монитор Dell",
+  "customerCode": "C001",
+  "price": 32000.00,
+  "currencyCode": "RUB",
+  "ndsRate": "20%",
+  "placeDelivery": "г. Москва, склад 3",
+  "dateDelivery": "2026-08-01T14:00:00"
+}
+
+### Обновить лот (по ID)
+PUT http://localhost:8081/api/lots
+Content-Type: application/json
+
+{
+  "id": 1,
+  "lotName": "Ноутбук Lenovo (обновлён)",
+  "customerCode": "C001",
+  "price": 71000.00,
+  "currencyCode": "RUB",
+  "ndsRate": "20%",
+  "placeDelivery": "г. Москва, склад 7",
+  "dateDelivery": "2026-07-25T12:00:00"
+}
+
+### Удалить лот по ID
+DELETE http://localhost:8081/api/lots/2
